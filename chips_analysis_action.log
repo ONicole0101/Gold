@@ -1,12 +1,11 @@
-[32m2026-12-07 12:00:16.848 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
-[32m2026-12-07 12:00:17.017 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-07 21:12:43.533 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-07 21:12:43.701 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
 FinMind token: token_present=True, source=FINMIND_TOKEN, token=eyJ0...py2s, login=ok
 FinMind usage: 0/6000, remain=6000
 Incremental probe: stock_id=2330, latest_date=2026-12-07, status=ok
-Build chips: total=1025, workers=6, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=0, pending=1024, latest_date=2026-12-07
-[32m2026-12-07 12:10:50.308 +00:00[0m | [33m[1mWARNING [0m | [36mdata_sources[0m:[36mget_chip_analysis[0m:[36m1862[0m - [33m[1mTaiwanStockMarginPurchaseShortSale request failed for stock_id=3045 status=402 body={"msg":"Requests reach the upper limit. https://finmindtrade.com/","status":402,"token_tail":"...HaNLpy2s"}[0m
-[32m2026-12-07 12:10:50.981 +00:00[0m | [33m[1mWARNING [0m | [36mdata_sources[0m:[36mget_chip_analysis[0m:[36m1767[0m - [33m[1mTaiwanStockMarginMaintenance request failed for stock_id=3037 status=402 body={"msg":"Requests reach the upper limit. https://finmindtrade.com/","status":402,"token_tail":"...HaNLpy2s"}[0m
-[32m2026-12-07 12:10:51.509 +00:00[0m | [33m[1mWARNING [0m | [36mdata_sources[0m:[36mget_chip_analysis[0m:[36m1862[0m - [33m[1mTaiwanStockMarginPurchaseShortSale request failed for stock_id=3037 status=402 body={"msg":"Requests reach the upper limit. https://finmindtrade.com/","status":402,"token_tail":"...HaNLpy2s"}[0m
+Build chips: total=1025, workers=6, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=331, pending=693, latest_date=2026-12-07
+[32m2026-12-07 21:22:57.077 +00:00[0m | [33m[1mWARNING [0m | [36mdata_sources[0m:[36mget_chip_analysis[0m:[36m1767[0m - [33m[1mTaiwanStockMarginMaintenance request failed for stock_id=6213 status=402 body={"msg":"Requests reach the upper limit. https://finmindtrade.com/","status":402,"token_tail":"...HaNLpy2s"}[0m
+[32m2026-12-07 21:22:57.599 +00:00[0m | [33m[1mWARNING [0m | [36mdata_sources[0m:[36mget_chip_analysis[0m:[36m1862[0m - [33m[1mTaiwanStockMarginPurchaseShortSale request failed for stock_id=6213 status=402 body={"msg":"Requests reach the upper limit. https://finmindtrade.com/","status":402,"token_tail":"...HaNLpy2s"}[0m
 stock_id=0056
 name=元大高股息
 chip_latest_date=2026-12-07
@@ -248,5 +247,5 @@ chip_signal_state=neutral
 chips_status=ok
 ---
 rows= 1025
-status= {'ok': 574, 'no_data': 451}
+status= {'ok': 777, 'no_data': 248}
 No stock_id selected; skip single-stock print.
