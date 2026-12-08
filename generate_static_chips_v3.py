@@ -6,6 +6,7 @@ import inspect
 import io
 import os
 import sys
+import time
 import warnings
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
@@ -433,7 +434,26 @@ def atomic_write_valuation_csv(df: pd.DataFrame, path: str) -> None:
     os.replace(tmp_path, path)
 
 
-def build_valuation_row(stock: dict, usage_info: dict) -> dict:
+def load_existing_valuation_rows(output_file: str) -> dict[str, dict]:
+    if not os.path.exists(output_file):
+        return {}
+    existing = pd.read_csv(
+        output_file, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    if "stock_id" not in existing.columns:
+        raise ValueError(f"{output_file} missing stock_id column")
+    return {
+        str(row["stock_id"]).strip(): row.to_dict()
+        for _, row in existing.iterrows()
+        if str(row["stock_id"]).strip()
+    }
+
+
+def build_valuation_row(
+    stock: dict,
+    usage_info: dict,
+    valuation: dict | None = None,
+    previous_row: dict | None = None,
+) -> dict:
     stock_id = str(stock.get("stock_id") or "").strip()
     row = {col: None for col in VALUATION_ORDERED_COLS}
     row["stock_id"] = stock_id
@@ -441,9 +461,10 @@ def build_valuation_row(stock: dict, usage_info: dict) -> dict:
     row["valuation_updated_at"] = now_utc_str()
 
     try:
-        if get_per_120d_stats is None:
-            raise RuntimeError(f"data_sources import failed: {_IMPORT_ERROR}")
-        valuation = get_per_120d_stats(stock_id) or {}
+        if valuation is None:
+            if get_per_120d_stats is None:
+                raise RuntimeError(f"data_sources import failed: {_IMPORT_ERROR}")
+            valuation = get_per_120d_stats(stock_id) or {}
         row["per_latest"] = valuation.get("per")
         row["per_latest_date"] = valuation.get("per_date")
         row["per_120d_high"] = valuation.get("per_120d_high")
@@ -457,6 +478,21 @@ def build_valuation_row(stock: dict, usage_info: dict) -> dict:
     except Exception as exc:
         row["valuation_status"] = "error"
         row["valuation_reason"] = compact_text(str(exc))
+
+    if row["per_latest"] is None and previous_row:
+        previous_per = str(previous_row.get("per_latest") or "").strip()
+        if previous_per:
+            refresh_status = row["valuation_status"]
+            for col in (
+                "per_latest", "per_latest_date", "per_120d_high",
+                "per_120d_low",
+            ):
+                value = previous_row.get(col)
+                row[col] = value if str(value or "").strip() else None
+            row["per_latest_is_prev"] = "True"
+            row["valuation_status"] = "stale"
+            row["valuation_reason"] = compact_text(
+                f"refresh {refresh_status} returned no PER; retained previous value")
 
     row.update(normalize_finmind_usage_info(usage_info))
     return row
@@ -477,6 +513,21 @@ def build_daily_valuation(
             message=f"output={output_file}, stocks={len(stock_list)}",
         )
 
+    probe_result = None
+    for attempt in range(3):
+        if get_per_120d_stats is None:
+            raise RuntimeError(f"data_sources import failed: {_IMPORT_ERROR}")
+        probe_result = get_per_120d_stats(DEFAULT_PROBE_STOCK_ID) or {}
+        if probe_result.get("per") is not None:
+            break
+        if attempt < 2:
+            time.sleep(1)
+    else:
+        raise RuntimeError(
+            f"PER source probe returned no value for {DEFAULT_PROBE_STOCK_ID}; "
+            "valuation output was not overwritten")
+
+    previous_rows = load_existing_valuation_rows(output_file)
     rows = []
     for idx, stock in enumerate(stock_list, 1):
         stock_id = str(stock.get("stock_id") or "").strip()
@@ -484,7 +535,12 @@ def build_daily_valuation(
             f"PER {idx}/{len(stock_list)}: {stock_id} {stock.get('name') or ''}",
             flush=True,
         )
-        rows.append(build_valuation_row(stock, usage_info))
+        rows.append(build_valuation_row(
+            stock,
+            usage_info,
+            valuation=probe_result if stock_id == DEFAULT_PROBE_STOCK_ID else None,
+            previous_row=previous_rows.get(stock_id),
+        ))
 
     final_df = normalize_valuation_df(pd.DataFrame(rows))
     atomic_write_valuation_csv(final_df, output_file)

@@ -171,6 +171,25 @@ class FinancialDownloadTests(unittest.TestCase):
 
 
 class FinancialAnalysisTests(unittest.TestCase):
+    def test_static_ttm_per_uses_finmind_value_without_current_price(self):
+        with tempfile.TemporaryDirectory() as directory:
+            valuation_file = os.path.join(directory, "valuation.csv")
+            pd.DataFrame([{
+                "stock_id": "2330",
+                "per_latest": "21.68",
+            }]).to_csv(valuation_file, index=False)
+            per_by_id = static.load_valuation_per_map(valuation_file)
+
+        with patch.object(
+            static, "get_eps_analysis",
+            return_value=(5, 10, None, None, False, False, 4, 20, None, None),
+        ) as get_eps:
+            row = static.apply_eps_fields(
+                {}, "2330", finmind_per_ttm=per_by_id["2330"])
+
+        get_eps.assert_called_once_with("2330", None, raise_errors=True)
+        self.assertEqual(row["per_ttm"], 21.68)
+
     def test_static_analysis_can_propagate_download_errors(self):
         cases = (
             (analysis.get_eps_analysis, "get_eps_raw"),
@@ -270,6 +289,16 @@ class StaticBuildErrorTests(unittest.TestCase):
         self.assertEqual(row["eps_status"], "api_limited")
         self.assertEqual(row["static_status"], "api_limited")
         self.assertEqual(row["roe_status"], "pending")
+
+    def test_finmind_per_survives_eps_limit(self):
+        with patch.object(analysis, "get_eps_raw", side_effect=RuntimeError("429")):
+            with contextlib.redirect_stdout(io.StringIO()):
+                row = static.build_static_row(
+                    {"stock_id": "2330", "name": "Test"},
+                    finmind_per_ttm=21.68,
+                )
+        self.assertEqual(row["per_ttm"], 21.68)
+        self.assertEqual(row["eps_status"], "api_limited")
 
     def test_eps_timeout_is_recorded_without_blocking_other_sources(self):
         with patch.object(analysis, "get_eps_raw", side_effect=requests.Timeout("timeout")):
@@ -586,6 +615,16 @@ class IncrementalPersistenceTests(unittest.TestCase):
                 self.run_incremental()
         eps.assert_not_called()
         build.assert_not_called()
+
+    def test_reused_row_receives_finmind_per_without_eps_refresh(self):
+        valuation_path = os.path.join(self.temp_dir.name, "valuation.csv")
+        pd.DataFrame([{
+            "stock_id": "2330",
+            "per_latest": "21.68",
+        }]).to_csv(valuation_path, index=False)
+        with patch.object(static.config, "STATIC_VALUATION_OUTPUT_FILE", valuation_path):
+            row = self.run_incremental()
+        self.assertEqual(float(row["per_ttm"]), 21.68)
 
     def test_missing_quarters_are_backfilled_and_persisted(self):
         old = complete_row()

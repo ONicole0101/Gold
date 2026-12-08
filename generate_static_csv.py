@@ -270,7 +270,11 @@ def empty_static_row(s: dict) -> dict:
     return row
 
 
-def apply_eps_fields(row: dict, stock_id: str) -> dict:
+def apply_eps_fields(
+    row: dict,
+    stock_id: str,
+    finmind_per_ttm: float | None = None,
+) -> dict:
     eps_res = get_eps_analysis(stock_id, None, raise_errors=True)
     print("EPS =", stock_id, eps_res, flush=True)
     eps_res = tuple(eps_res) if isinstance(eps_res, tuple) else (None,) * 10
@@ -282,7 +286,7 @@ def apply_eps_fields(row: dict, stock_id: str) -> dict:
     row["eps_ttm"] = eps_ttm
     row["eps_yoy"] = eps_yoy
     row["eps_5y_cagr"], row["eps_forward_growth"] = eps_res[8:10]
-    row["per_ttm"] = per_ttm
+    row["per_ttm"] = finmind_per_ttm if finmind_per_ttm is not None else per_ttm
     row["eps_Y_is_prev"] = "True" if eps_y_is_prev else "False"
     row["eps_ttm_is_prev"] = "True" if eps_ttm_is_prev else "False"
     if all_blank(row, GROUPS["eps"]):
@@ -402,15 +406,20 @@ def finalize_static_status(row: dict) -> dict:
     return row
 
 
-def build_static_row(s: dict) -> dict:
+def build_static_row(
+    s: dict,
+    finmind_per_ttm: float | None = None,
+) -> dict:
     stock_id = str(s["stock_id"]).strip()
     name = s.get("name")
     row = empty_static_row(s)
     row["static_updated_at"] = now_utc_str()
+    if finmind_per_ttm is not None:
+        row["per_ttm"] = finmind_per_ttm
 
     # EPS and annual/TTM PER.
     try:
-        apply_eps_fields(row, stock_id)
+        apply_eps_fields(row, stock_id, finmind_per_ttm=finmind_per_ttm)
     except Exception as e:
         if is_finmind_limit_error(e):
             set_group_status(row, "eps", "api_limited", str(e))
@@ -599,6 +608,25 @@ def preserve_failed_group_values(row: dict, existing_row: dict | None) -> dict:
     return row
 
 
+def load_valuation_per_map(valuation_file=None) -> dict[str, float]:
+    valuation_file = valuation_file or config.STATIC_VALUATION_OUTPUT_FILE
+    if not os.path.exists(valuation_file):
+        return {}
+    df = pd.read_csv(
+        valuation_file, encoding="utf-8-sig", dtype=str, keep_default_na=False)
+    if not {"stock_id", "per_latest"}.issubset(df.columns):
+        raise ValueError(
+            f"{valuation_file} must include stock_id and per_latest columns")
+
+    per_by_id = {}
+    for _, row in df.iterrows():
+        stock_id = str(row["stock_id"]).strip()
+        per_value = pd.to_numeric(row["per_latest"], errors="coerce")
+        if stock_id and pd.notna(per_value) and per_value > 0:
+            per_by_id[stock_id] = float(per_value)
+    return per_by_id
+
+
 def repair_legacy_status_only(df: pd.DataFrame) -> pd.DataFrame:
     repaired = []
     for _, r in df.iterrows():
@@ -655,6 +683,8 @@ def build_incremental(stock_list, output_file, max_rows=None, min_remain=None, r
             f"repair_only completed: rows={len(repaired_df)}, output={output_file}", flush=True)
         return
 
+    valuation_per_by_id = load_valuation_per_map()
+
     print(
         f"Incremental mode: existing_rows={len(existing_by_id)}, force={force}, retry_errors={retry_errors}, retry_no_data={retry_no_data}, refresh_hours={refresh_hours}",
         flush=True,
@@ -690,12 +720,29 @@ def build_incremental(stock_list, output_file, max_rows=None, min_remain=None, r
         if not should_update(existing_row, retry_errors, retry_no_data, force, refresh_hours):
             print(
                 f"Reuse {i}/{len(source_list)}: {sid} {s.get('name')}", flush=True)
+            per_ttm = valuation_per_by_id.get(sid)
+            if per_ttm is not None and existing_row is not None:
+                updated_row = existing_row.copy()
+                updated_row["per_ttm"] = per_ttm
+                rows_by_id[sid] = updated_row
             continue
 
         print(
             f"Processing {i}/{len(source_list)}: {sid} {s.get('name')}", flush=True)
 
-        row = preserve_failed_group_values(build_static_row(s), existing_row)
+        per_ttm = valuation_per_by_id.get(sid)
+        if per_ttm is None and existing_row is not None:
+            per_ttm = pd.to_numeric(
+                existing_row.get("per_ttm"), errors="coerce")
+            if pd.isna(per_ttm):
+                per_ttm = None
+        if per_ttm is None:
+            row = build_static_row(s)
+        else:
+            row = build_static_row(s, finmind_per_ttm=per_ttm)
+        row = preserve_failed_group_values(row, existing_row)
+        if per_ttm is not None:
+            row["per_ttm"] = per_ttm
         apply_finmind_usage_to_row(row)
         rows_by_id[sid] = row
         processed += 1
