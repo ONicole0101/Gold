@@ -154,6 +154,8 @@ jobs:
           REPORT_TITLE = os.getenv("REPORT_TITLE", "(持股)技術分析報告")
           OUTPUT_FILE = os.getenv("OUTPUT_FILE", "持股")
           STATIC_OUTPUT_FILE = os.getenv("STATIC_OUTPUT_FILE", "AllStatic.csv")
+          STATIC_VALUATION_OUTPUT_FILE = os.getenv(
+              "STATIC_VALUATION_OUTPUT_FILE", "AllStatic_Valuation.csv")
           PY
 
       - name: Generate AllStatic.csv

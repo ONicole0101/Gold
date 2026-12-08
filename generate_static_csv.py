@@ -609,7 +609,13 @@ def preserve_failed_group_values(row: dict, existing_row: dict | None) -> dict:
 
 
 def load_valuation_per_map(valuation_file=None) -> dict[str, float]:
-    valuation_file = valuation_file or config.STATIC_VALUATION_OUTPUT_FILE
+    # Workflow 可能以精簡版 config.py 覆寫，故不可硬依賴 config 屬性。
+    valuation_file = (
+        valuation_file
+        or os.getenv("STATIC_VALUATION_OUTPUT_FILE")
+        or getattr(config, "STATIC_VALUATION_OUTPUT_FILE", None)
+        or "AllStatic_Valuation.csv"
+    )
     if not os.path.exists(valuation_file):
         return {}
     df = pd.read_csv(
