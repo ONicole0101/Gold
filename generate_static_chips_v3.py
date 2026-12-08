@@ -498,10 +498,25 @@ def build_valuation_row(
     return row
 
 
+def should_refresh_valuation(existing_row: dict | None, latest_per_date: str) -> bool:
+    """PER 漸進式增補：跨日（PER 資料日變新）重查，同日重跑僅增補缺漏/失敗列。"""
+    if not existing_row:
+        return True
+    if str(existing_row.get("valuation_status") or "").strip().lower() != "ok":
+        return True
+    if is_blank_value(existing_row.get("per_latest")):
+        return True
+    if not latest_per_date:
+        return True
+    existing_date = _date_text(existing_row.get("per_latest_date")) or ""
+    return existing_date != latest_per_date
+
+
 def build_daily_valuation(
     stock_list: list[dict],
     output_file: str,
     usage_info: dict | None = None,
+    incremental: bool = True,
 ) -> pd.DataFrame:
     if usage_info is None:
         usage_info = _LAST_FINMIND_USAGE_INFO or get_finmind_usage()
@@ -528,9 +543,20 @@ def build_daily_valuation(
             "valuation output was not overwritten")
 
     previous_rows = load_existing_valuation_rows(output_file)
+    latest_per_date = _date_text(probe_result.get("per_date")) or ""
     rows = []
+    skipped = 0
     for idx, stock in enumerate(stock_list, 1):
         stock_id = str(stock.get("stock_id") or "").strip()
+        previous_row = previous_rows.get(stock_id)
+        if (
+            incremental
+            and stock_id != DEFAULT_PROBE_STOCK_ID
+            and not should_refresh_valuation(previous_row, latest_per_date)
+        ):
+            rows.append(previous_row)
+            skipped += 1
+            continue
         print(
             f"PER {idx}/{len(stock_list)}: {stock_id} {stock.get('name') or ''}",
             flush=True,
@@ -539,7 +565,7 @@ def build_daily_valuation(
             stock,
             usage_info,
             valuation=probe_result if stock_id == DEFAULT_PROBE_STOCK_ID else None,
-            previous_row=previous_rows.get(stock_id),
+            previous_row=previous_row,
         ))
 
     final_df = normalize_valuation_df(pd.DataFrame(rows))
@@ -553,10 +579,11 @@ def build_daily_valuation(
             "generate_static_valuation_end",
             source="generate_static_chips",
             status="completed",
-            message=f"rows={len(final_df)}, output={output_file}",
+            message=f"rows={len(final_df)}, skipped={skipped}, output={output_file}",
         )
     print(
-        f"AllStatic valuation rebuild: {status_counts}, total={len(final_df)}",
+        f"AllStatic valuation rebuild: {status_counts}, total={len(final_df)}, "
+        f"skipped={skipped}, latest_per_date={latest_per_date or '-'}",
         flush=True,
     )
     return final_df
@@ -1072,9 +1099,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--no-suppress-api-logs", dest="suppress_api_logs",
                         action="store_false", help="Show noisy API request/status logs.")
     parser.add_argument("--incremental", dest="incremental", action="store_true",
-                        default=read_bool_env("CHIP_INCREMENTAL", True), help="Reuse existing output and only refresh missing/stale rows.")
+                        default=read_bool_env("CHIP_INCREMENTAL", True), help="Reuse existing chip/PER output and only refresh missing/stale rows.")
     parser.add_argument("--full-refresh", dest="incremental",
-                        action="store_false", help="Ignore incremental skip logic and refresh every stock.")
+                        action="store_false", help="Ignore incremental skip logic and refresh every stock (chips and PER).")
     parser.add_argument("--probe-stock-id", default=None,
                         help="Benchmark stock_id used to detect the latest available chip date for incremental runs.")
     return parser.parse_args()
@@ -1122,6 +1149,7 @@ def main() -> None:
             stock_list=all_stocks,
             output_file=resolve_valuation_output_file(args.valuation_output),
             usage_info=_LAST_FINMIND_USAGE_INFO,
+            incremental=bool(args.incremental),
         )
 
 

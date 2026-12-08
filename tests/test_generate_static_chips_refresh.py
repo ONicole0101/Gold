@@ -83,6 +83,111 @@ class DailyValuationRefreshTests(unittest.TestCase):
             self.assertEqual(get_per.call_count, 3)
             self.assertEqual(Path(output).read_bytes(), original)
 
+    def test_same_day_rerun_skips_rows_already_at_latest_per_date(self):
+        usage = {"login_status": "ok"}
+        probe_result = {"per": 18.5, "per_date": "2026-11-25",
+                        "per_120d_high": 22, "per_120d_low": 15, "per_is_prev": False}
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(Path(directory) / "valuation.csv")
+            pd.DataFrame([{
+                "stock_id": "2317",
+                "per_latest": 17.25,
+                "per_latest_date": "2026-11-25",
+                "per_120d_high": 20,
+                "per_120d_low": 14,
+                "valuation_status": "ok",
+            }]).to_csv(output, index=False)
+
+            with patch.object(
+                static_chips, "get_per_120d_stats", side_effect=[probe_result],
+            ) as get_per, patch.object(static_chips, "log_finmind_static_event"):
+                static_chips.build_daily_valuation(
+                    [
+                        {"stock_id": "2330", "name": "TSMC"},
+                        {"stock_id": "2317", "name": "Hon Hai"},
+                    ],
+                    output,
+                    usage_info=usage,
+                )
+
+            persisted = pd.read_csv(output, dtype=str).set_index("stock_id")
+
+        self.assertEqual(get_per.call_count, 1)
+        self.assertEqual(get_per.call_args_list[0].args, ("2330",))
+        self.assertEqual(persisted.loc["2317", "per_latest"], "17.25")
+        self.assertEqual(persisted.loc["2317", "valuation_status"], "ok")
+
+    def test_same_day_rerun_backfills_failed_rows(self):
+        usage = {"login_status": "ok"}
+        per_results = [
+            {"per": 18.5, "per_date": "2026-11-25",
+             "per_120d_high": 22, "per_120d_low": 15, "per_is_prev": False},
+            {"per": 17.25, "per_date": "2026-11-25",
+             "per_120d_high": 20, "per_120d_low": 14, "per_is_prev": False},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(Path(directory) / "valuation.csv")
+            pd.DataFrame([{
+                "stock_id": "2317",
+                "per_latest": "",
+                "per_latest_date": "",
+                "valuation_status": "no_data",
+            }]).to_csv(output, index=False)
+
+            with patch.object(
+                static_chips, "get_per_120d_stats", side_effect=per_results,
+            ) as get_per, patch.object(static_chips, "log_finmind_static_event"):
+                static_chips.build_daily_valuation(
+                    [
+                        {"stock_id": "2330", "name": "TSMC"},
+                        {"stock_id": "2317", "name": "Hon Hai"},
+                    ],
+                    output,
+                    usage_info=usage,
+                )
+
+            persisted = pd.read_csv(output, dtype=str).set_index("stock_id")
+
+        self.assertEqual(get_per.call_count, 2)
+        self.assertEqual(get_per.call_args_list[1].args, ("2317",))
+        self.assertEqual(persisted.loc["2317", "per_latest"], "17.25")
+        self.assertEqual(persisted.loc["2317", "valuation_status"], "ok")
+
+    def test_full_refresh_requeries_rows_at_latest_per_date(self):
+        usage = {"login_status": "ok"}
+        per_results = [
+            {"per": 18.5, "per_date": "2026-11-25",
+             "per_120d_high": 22, "per_120d_low": 15, "per_is_prev": False},
+            {"per": 17.5, "per_date": "2026-11-25",
+             "per_120d_high": 20, "per_120d_low": 14, "per_is_prev": False},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(Path(directory) / "valuation.csv")
+            pd.DataFrame([{
+                "stock_id": "2317",
+                "per_latest": 17.25,
+                "per_latest_date": "2026-11-25",
+                "valuation_status": "ok",
+            }]).to_csv(output, index=False)
+
+            with patch.object(
+                static_chips, "get_per_120d_stats", side_effect=per_results,
+            ) as get_per, patch.object(static_chips, "log_finmind_static_event"):
+                static_chips.build_daily_valuation(
+                    [
+                        {"stock_id": "2330", "name": "TSMC"},
+                        {"stock_id": "2317", "name": "Hon Hai"},
+                    ],
+                    output,
+                    usage_info=usage,
+                    incremental=False,
+                )
+
+            persisted = pd.read_csv(output, dtype=str).set_index("stock_id")
+
+        self.assertEqual(get_per.call_count, 2)
+        self.assertEqual(persisted.loc["2317", "per_latest"], "17.5")
+
     def test_empty_refresh_retains_previous_per_as_stale(self):
         usage = {"login_status": "ok"}
         per_results = [

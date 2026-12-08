@@ -111,8 +111,10 @@ node --test tests\test_buy_tab.cjs tests\test_excel_export.cjs
 
 `generate_static_csv.py` 以 `AllStatic.csv` 為基底增量更新：
 
-- 每日 PER 與 120 日區間由 `generate_static_chips_v3.py` 全量執行時更新至
-  `AllStatic_Valuation.csv`；指定單一股票的 chips 執行不會重建全體 PER。
+- 每日 PER 與 120 日區間由 `generate_static_chips_v3.py` 執行時更新至
+  `AllStatic_Valuation.csv`，採漸進式增補：先以 2330 探測最新 PER 資料日，
+  同日重跑僅補查缺漏/失敗的股票，跨日（資料日變新）才重查全部；
+  `--full-refresh` 可強制全量。指定單一股票的 chips 執行不會重建全體 PER。
 - 日 PER 沿用 FinMind 最新有效值；若資料日早於報表最新股價交易日，或最新 PER
   記錄為空，報表在日 PER 旁註記資料日。舊版估值檔未記錄日期時顯示「資料日期未知」；
   重新執行 `python generate_static_PER_csv.py` 後再產生報表即可補上日期。
