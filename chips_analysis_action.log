@@ -1,9 +1,121 @@
-[32m2026-12-09 09:33:30.594 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
-[32m2026-12-09 09:33:30.709 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-09 22:57:21.914 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-09 22:57:22.055 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
 FinMind token: token_present=True, source=FINMIND_TOKEN, token=eyJ0...py2s, login=ok
-FinMind usage: 324/6000, remain=5676
+FinMind usage: 0/6000, remain=6000
 Incremental probe: stock_id=2330, latest_date=2026-12-09, status=ok
-Build chips: total=283, workers=6, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=0, pending=282, latest_date=2026-12-09
+Build chips: total=283, workers=1, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=282, pending=0, latest_date=2026-12-09
+Active ETF 00400A: no holding-change records for 2026-12-07
+Active ETF 00401A: no holding-change records for 2026-12-08
+Active ETF 00402A: no holding-change records for 2026-12-09
+Active ETF 00405A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00409A: no holding-change records for 2026-12-09
+Active ETF 00410A: no holding-change records for 2026-12-08
+Active ETF 00411A: no holding-change records for 2026-12-09
+Active ETF 00412A: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00413A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00415A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00418A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00419A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00420A: no holding-change records for 2026-12-09
+Active ETF 00421A: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00422A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00423A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00425A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00980A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00980D: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00981D: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00982D: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00983A: no holding-change records for 2026-12-09
+Active ETF 00983D: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00984A: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00984D: no holding-change records for 2026-12-09
+Active ETF 00985A: no holding-change records for 2026-12-09
+Active ETF 00985D: no holding-change records for 2026-12-09
+Active ETF 00986A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00986D: no holding-change records for 2026-12-09
+Active ETF 00987D: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00988A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00989A: no holding-change records for 2026-12-07, 2026-12-09
+Active ETF 00990A: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00992A: no holding-change records for 2026-12-08, 2026-12-09
+Active ETF 00993A: no holding-change records for 2026-12-07, 2026-12-08, 2026-12-09
+Active ETF 00995A: no holding-change records for 2026-12-07
+Active ETF 00996A: no holding-change records for 2026-12-08
+Active ETF 00997A: no holding-change records for 2026-12-09
+Active ETF 00998A: no holding-change records for 2026-12-09
+Active ETF 00999A: no holding-change records for 2026-12-07, 2026-12-08
+2330 籌碼分頁結果 date=2026-12-09 ; main_force=-2040 ; concentration=-7.77 ; broker_diff=49
+Done: rows=283, status={'ok': 283}, preserved=0, skipped=282, elapsed=35.0s, output=AllStatic_Chips.csv
+PER 1/283: 0056 元大高股息
+PER 2/283: 00662 富邦NASDAQ
+PER 3/283: 00878 國泰永續高股息
+PER 4/283: 00919 群益台灣精選高息
+PER 5/283: 00941 中信上游半導體
+PER 26/283: 1785 光洋科
+PER 40/283: 2330 台積電
+PER 97/283: 3081 聯亞
+PER 99/283: 3131 弘塑
+PER 102/283: 3163 波若威
+PER 106/283: 3211 順達
+PER 107/283: 3227 原相
+PER 110/283: 3260 威剛
+PER 113/283: 3289 宜特
+PER 115/283: 3324 雙鴻
+PER 116/283: 3357 臺慶科
+PER 117/283: 3362 先進光
+PER 125/283: 3491 昇達科
+PER 127/283: 3529 力旺
+PER 131/283: 3587 閎康
+PER 137/283: 3680 家登
+PER 144/283: 3718 中光電投控
+PER 145/283: 4105 東洋
+PER 147/283: 4123 晟德
+PER 148/283: 4147 中裕
+PER 161/283: 4971 IET-KY
+PER 164/283: 4991 環宇-KY
+PER 174/283: 5351 鈺創
+PER 181/283: 5536 聖暉*
+PER 193/283: 6147 頎邦
+PER 195/283: 6173 信昌電
+PER 196/283: 6182 合晶
+PER 204/283: 6223 旺矽
+PER 207/283: 6274 台燿
+PER 217/283: 6488 環球晶
+PER 219/283: 6510 精測
+PER 224/283: 6548 長科*
+PER 226/283: 6584 南俊國際
+PER 229/283: 6640 均華
+PER 230/283: 6643 M31
+PER 232/283: 6667 信紘科
+PER 235/283: 6683 雍智科技
+PER 237/283: 6693 廣閎科
+PER 243/283: 6803 崑鼎
+PER 245/283: 6870 騰雲
+PER 246/283: 6903 巨漢
+PER 248/283: 7717 萊德光電-KY
+PER 250/283: 7734 印能科技
+PER 251/283: 7751 竑騰
+PER 254/283: 7805 威聯通
+PER 256/283: 7856 漢測
+PER 258/283: 8027 鈦昇
+PER 262/283: 8064 東捷
+PER 264/283: 8086 宏捷科
+PER 265/283: 8099 大世科
+PER 266/283: 8155 博智
+PER 270/283: 8415 大國鋼
+PER 271/283: 8932 智通*
+PER 273/283: 009816 凱基台灣TOP50
+PER 274/283: 009820 元大納斯達克精選
+PER 275/283: 009823 群益S&P500
+PER 276/283: 009824 群益美國科技巨頭
+PER 277/283: 00631L 元大台灣50正2
+PER 278/283: 00679B 元大美債20年
+PER 279/283: 00685L 群益臺灣加權正2
+PER 280/283: 00687B 國泰20年美債
+PER 281/283: 00937B 群益ESG投等債20+
+PER 282/283: 00953B 群益優選非投等債
+PER 283/283: 00981A 主動統一台股增長
+AllStatic valuation rebuild: {'ok': 266, 'no_data': 17}, total=283, skipped=214, latest_per_date=2026-12-09
 stock_id=0056
 name=元大高股息
 chip_latest_date=2026-12-09
