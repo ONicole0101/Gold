@@ -1,304 +1,246 @@
-[32m2026-12-16 03:20:32.023 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
-[32m2026-12-16 03:20:32.178 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-16 10:13:19.222 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-16 10:13:19.335 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
 FinMind token: token_present=True, source=FINMIND_TOKEN, token=eyJ0...py2s, login=ok
-FinMind usage: 0/6000, remain=6000
-Incremental probe: stock_id=2330, latest_date=2026-12-15, status=ok
-Build chips: total=283, workers=1, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=282, pending=0, latest_date=2026-12-15
-Active ETF 00401A: no holding-change records for 2026-12-15
-Active ETF 00402A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00407A: no holding-change records for 2026-12-11
-Active ETF 00409A: no holding-change records for 2026-12-15
-Active ETF 00410A: no holding-change records for 2026-12-14
-Active ETF 00411A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00412A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00413A: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00415A: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00418A: no holding-change records for 2026-12-11
-Active ETF 00419A: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00420A: no holding-change records for 2026-12-14, 2026-12-15
-Active ETF 00421A: no holding-change records for 2026-12-14, 2026-12-15
-Active ETF 00422A: no holding-change records for 2026-12-15
-Active ETF 00423A: no holding-change records for 2026-12-15
-Active ETF 00425A: no holding-change records for 2026-12-15
-Active ETF 00980A: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00980D: no holding-change records for 2026-12-15
-Active ETF 00981D: no holding-change records for 2026-12-15
-Active ETF 00982D: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00983A: no holding-change records for 2026-12-15
-Active ETF 00983D: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-Active ETF 00984A: no holding-change records for 2026-12-11, 2026-12-14
-Active ETF 00984D: no holding-change records for 2026-12-15
-Active ETF 00985D: no holding-change records for 2026-12-15
-Active ETF 00986A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00986D: no holding-change records for 2026-12-15
-Active ETF 00987A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00987D: no holding-change records for 2026-12-14, 2026-12-15
-Active ETF 00988A: no holding-change records for 2026-12-11, 2026-12-15
-Active ETF 00989A: no holding-change records for 2026-12-15
-Active ETF 00990A: no holding-change records for 2026-12-15
-Active ETF 00993A: no holding-change records for 2026-12-14, 2026-12-15
-Active ETF 00995A: no holding-change records for 2026-12-11
-Active ETF 00997A: no holding-change records for 2026-12-14, 2026-12-15
-Active ETF 00998A: no holding-change records for 2026-12-15
-Active ETF 00999A: no holding-change records for 2026-12-11, 2026-12-14, 2026-12-15
-2330 籌碼分頁結果 date=2026-12-15 ; main_force=-6418 ; concentration=-18.28 ; broker_diff=27
-Done: rows=283, status={'ok': 283}, preserved=0, skipped=282, elapsed=37.5s, output=AllStatic_Chips.csv
-PER 1/283: 0056 元大高股息
-PER 2/283: 00662 富邦NASDAQ
-PER 3/283: 00878 國泰永續高股息
-PER 4/283: 00919 群益台灣精選高息
-PER 5/283: 00941 中信上游半導體
-PER 40/283: 2330 台積電
-PER 144/283: 3718 中光電投控
-PER 273/283: 009816 凱基台灣TOP50
-PER 274/283: 009820 元大納斯達克精選
-PER 275/283: 009823 群益S&P500
-PER 276/283: 009824 群益美國科技巨頭
-PER 277/283: 00631L 元大台灣50正2
-PER 278/283: 00679B 元大美債20年
-PER 279/283: 00685L 群益臺灣加權正2
-PER 280/283: 00687B 國泰20年美債
-PER 281/283: 00937B 群益ESG投等債20+
-PER 282/283: 00953B 群益優選非投等債
-PER 283/283: 00981A 主動統一台股增長
-AllStatic valuation rebuild: {'ok': 266, 'no_data': 17}, total=283, skipped=265, latest_per_date=2026-12-15
+FinMind usage: 300/6000, remain=5700
+Incremental probe: stock_id=2330, latest_date=2026-12-16, status=ok
+Build chips: total=283, workers=6, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=0, pending=282, latest_date=2026-12-16
 stock_id=0056
 name=元大高股息
-chip_latest_date=2026-12-15
-main_force_net=-33406
-broker_diff=115
+chip_latest_date=2026-12-16
+main_force_net=-18146
+broker_diff=42
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=00662
 name=富邦NASDAQ
-chip_latest_date=2026-12-15
-main_force_net=-736
-broker_diff=277
+chip_latest_date=2026-12-16
+main_force_net=-2659
+broker_diff=293
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=00878
 name=國泰永續高股息
-chip_latest_date=2026-12-15
-main_force_net=-36669
-broker_diff=133
+chip_latest_date=2026-12-16
+main_force_net=-9610
+broker_diff=102
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=00919
 name=群益台灣精選高息
-chip_latest_date=2026-12-15
-main_force_net=-223519
-broker_diff=88
+chip_latest_date=2026-12-16
+main_force_net=-64691
+broker_diff=20
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=00941
 name=中信上游半導體
-chip_latest_date=2026-12-15
-main_force_net=43
-broker_diff=13
+chip_latest_date=2026-12-16
+main_force_net=320
+broker_diff=-34
 chip_signal_state=bullish_distributed
 chips_status=ok
 ---
 stock_id=1101
 name=台泥
-chip_latest_date=2026-12-15
-main_force_net=-3571
-broker_diff=283
+chip_latest_date=2026-12-16
+main_force_net=-4942
+broker_diff=204
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1102
 name=亞泥
-chip_latest_date=2026-12-15
-main_force_net=-395
-broker_diff=152
+chip_latest_date=2026-12-16
+main_force_net=-7
+broker_diff=12
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1216
 name=統一
-chip_latest_date=2026-12-15
-main_force_net=171
-broker_diff=-39
-chip_signal_state=bullish_concentrated
+chip_latest_date=2026-12-16
+main_force_net=123
+broker_diff=-24
+chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1301
 name=台塑
-chip_latest_date=2026-12-15
-main_force_net=-3467
-broker_diff=209
+chip_latest_date=2026-12-16
+main_force_net=-2675
+broker_diff=78
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1303
 name=南亞
-chip_latest_date=2026-12-15
-main_force_net=1760
-broker_diff=0
+chip_latest_date=2026-12-16
+main_force_net=-22
+broker_diff=4
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1319
 name=東陽
-chip_latest_date=2026-12-15
-main_force_net=179
-broker_diff=-45
+chip_latest_date=2026-12-16
+main_force_net=455
+broker_diff=-86
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1326
 name=台化
-chip_latest_date=2026-12-15
-main_force_net=-911
-broker_diff=167
-chip_signal_state=bearish_distributed
+chip_latest_date=2026-12-16
+main_force_net=164
+broker_diff=48
+chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1402
 name=遠東新
-chip_latest_date=2026-12-15
-main_force_net=-2100
-broker_diff=266
+chip_latest_date=2026-12-16
+main_force_net=-1020
+broker_diff=77
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1503
 name=士電
-chip_latest_date=2026-12-15
-main_force_net=30
-broker_diff=44
-chip_signal_state=neutral
+chip_latest_date=2026-12-16
+main_force_net=193
+broker_diff=-79
+chip_signal_state=bullish_distributed
 chips_status=ok
 ---
 stock_id=1504
 name=東元
-chip_latest_date=2026-12-15
-main_force_net=-13
-broker_diff=121
-chip_signal_state=bearish_distributed
+chip_latest_date=2026-12-16
+main_force_net=921
+broker_diff=-85
+chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1513
 name=中興電
-chip_latest_date=2026-12-15
-main_force_net=11
-broker_diff=124
+chip_latest_date=2026-12-16
+main_force_net=234
+broker_diff=21
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1514
 name=亞力
-chip_latest_date=2026-12-15
-main_force_net=-18
-broker_diff=97
+chip_latest_date=2026-12-16
+main_force_net=19
+broker_diff=44
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1519
 name=華城
-chip_latest_date=2026-12-15
-main_force_net=2
-broker_diff=43
+chip_latest_date=2026-12-16
+main_force_net=339
+broker_diff=-152
 chip_signal_state=bullish_distributed
 chips_status=ok
 ---
 stock_id=1532
 name=勤美
-chip_latest_date=2026-12-15
-main_force_net=4
-broker_diff=-1
+chip_latest_date=2026-12-16
+main_force_net=-9
+broker_diff=4
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1560
 name=中砂
-chip_latest_date=2026-12-15
-main_force_net=-55
-broker_diff=166
+chip_latest_date=2026-12-16
+main_force_net=-128
+broker_diff=158
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1590
 name=亞德客-KY
-chip_latest_date=2026-12-15
-main_force_net=-19
-broker_diff=163
+chip_latest_date=2026-12-16
+main_force_net=12
+broker_diff=12
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1605
 name=華新
-chip_latest_date=2026-12-15
-main_force_net=-2597
-broker_diff=209
+chip_latest_date=2026-12-16
+main_force_net=-1711
+broker_diff=39
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=1711
 name=永光
-chip_latest_date=2026-12-15
-main_force_net=-201
-broker_diff=82
+chip_latest_date=2026-12-16
+main_force_net=245
+broker_diff=-27
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1717
 name=長興
-chip_latest_date=2026-12-15
-main_force_net=-178
-broker_diff=138
-chip_signal_state=bearish_distributed
+chip_latest_date=2026-12-16
+main_force_net=307
+broker_diff=10
+chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1727
 name=中華化
-chip_latest_date=2026-12-15
-main_force_net=-12
-broker_diff=52
+chip_latest_date=2026-12-16
+main_force_net=78
+broker_diff=9
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1785
 name=光洋科
-chip_latest_date=2026-12-15
-main_force_net=-138
-broker_diff=79
-chip_signal_state=bearish_distributed
+chip_latest_date=2026-12-16
+main_force_net=496
+broker_diff=-23
+chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=1802
 name=台玻
-chip_latest_date=2026-12-15
-main_force_net=-16721
-broker_diff=2
+chip_latest_date=2026-12-16
+main_force_net=-11960
+broker_diff=3
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=1815
 name=富喬
-chip_latest_date=2026-12-15
-main_force_net=351
-broker_diff=11
+chip_latest_date=2026-12-16
+main_force_net=-3849
+broker_diff=4
 chip_signal_state=neutral
 chips_status=ok
 ---
 stock_id=2002
 name=中鋼
-chip_latest_date=2026-12-15
-main_force_net=-4289
-broker_diff=190
+chip_latest_date=2026-12-16
+main_force_net=-2250
+broker_diff=205
 chip_signal_state=bearish_distributed
 chips_status=ok
 ---
 stock_id=2027
 name=大成鋼
-chip_latest_date=2026-12-15
-main_force_net=-518
-broker_diff=91
+chip_latest_date=2026-12-16
+main_force_net=176
+broker_diff=23
 chip_signal_state=neutral
 chips_status=ok
 ---
