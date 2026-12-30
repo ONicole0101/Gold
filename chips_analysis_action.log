@@ -1,10 +1,185 @@
-[32m2026-12-30 09:13:56.200 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
-[32m2026-12-30 09:13:56.360 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-30 15:40:46.413 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
+[32m2026-12-30 15:40:46.530 +00:00[0m | [1mINFO    [0m | [36mFinMind.data.finmind_api[0m:[36mlogin_by_token[0m:[36m97[0m - [1mLogin success[0m
 FinMind token: token_present=True, source=FINMIND_TOKEN, token=eyJ0...py2s, login=ok
-FinMind usage: 23/6000, remain=5977
+FinMind usage: 0/6000, remain=6000
 Incremental probe: stock_id=2330, latest_date=2026-12-30, status=ok
-Build chips: total=283, workers=6, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=0, pending=282, latest_date=2026-12-30
-[175/283] 5443 均豪 status=ok date=2026-12-30 main=-11 diff=42 state=neutral
+Build chips: total=283, workers=1, trend_days=3, threshold=15, lookback_days=21, output=AllStatic_Chips.csv, incremental=True, skipped=282, pending=0, latest_date=2026-12-30
+Active ETF 00401A: no holding-change records for 2026-12-30
+Active ETF 00402A: no holding-change records for 2026-12-28, 2026-12-30
+Active ETF 00404A: no holding-change records for 2026-12-28, 2026-12-30
+Active ETF 00405A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00407A: no holding-change records for 2026-12-30
+Active ETF 00409A: no holding-change records for 2026-12-30
+Active ETF 00410A: no holding-change records for 2026-12-28
+Active ETF 00411A: no holding-change records for 2026-12-30
+Active ETF 00412A: no holding-change records for 2026-12-30
+Active ETF 00413A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00415A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00418A: no holding-change records for 2026-12-30
+Active ETF 00419A: no holding-change records for 2026-12-28, 2026-12-30
+Active ETF 00420A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00421A: no holding-change records for 2026-12-28, 2026-12-30
+Active ETF 00422A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00423A: no holding-change records for 2026-12-28, 2026-12-30
+Active ETF 00425A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00980A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00980D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00981A: no holding-change records for 2026-12-30
+Active ETF 00981D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00982D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00983A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00983D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00984A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00984D: no holding-change records for 2026-12-29, 2026-12-30
+Active ETF 00985A: no holding-change records for 2026-12-28
+Active ETF 00985D: no holding-change records for 2026-12-30
+Active ETF 00986A: no holding-change records for 2026-12-29, 2026-12-30
+Active ETF 00986D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00987A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00987D: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00988A: no holding-change records for 2026-12-30
+Active ETF 00989A: no holding-change records for 2026-12-28, 2026-12-29, 2026-12-30
+Active ETF 00990A: no holding-change records for 2026-12-30
+Active ETF 00991A: no holding-change records for 2026-12-29
+Active ETF holding-change fetch failed: HTTPSConnectionPool(host='api.finmindtrade.com', port=443): Read timed out. (read timeout=60)
+2330 籌碼分頁結果 date=2026-12-30 ; main_force=2478 ; concentration=15.83 ; broker_diff=-7
+Done: rows=283, status={'ok': 283}, preserved=0, skipped=282, elapsed=146.7s, output=AllStatic_Chips.csv
+PER 1/283: 0056 元大高股息
+PER 2/283: 00662 富邦NASDAQ
+PER 3/283: 00878 國泰永續高股息
+PER 4/283: 00919 群益台灣精選高息
+PER 5/283: 00941 中信上游半導體
+PER 26/283: 1785 光洋科
+PER 28/283: 1815 富喬
+PER 40/283: 2330 台積電
+PER 97/283: 3081 聯亞
+PER 98/283: 3105 穩懋
+PER 99/283: 3131 弘塑
+PER 102/283: 3163 波若威
+❌ PER 120D API error 3163: status_code=504, msg=Gateway Timeout
+PER 104/283: 3178 公準
+PER 106/283: 3211 順達
+PER 107/283: 3227 原相
+PER 109/283: 3234 光環
+PER 110/283: 3260 威剛
+PER 111/283: 3264 欣銓
+PER 112/283: 3265 台星科
+PER 113/283: 3289 宜特
+PER 114/283: 3293 鈊象
+PER 115/283: 3324 雙鴻
+PER 116/283: 3357 臺慶科
+PER 117/283: 3362 先進光
+PER 118/283: 3363 上詮
+PER 119/283: 3374 精材
+❌ PER 120D API error 3374: status_code=504, msg=Gateway Timeout
+PER 125/283: 3491 昇達科
+❌ PER 120D API error 3491: status_code=504, msg=Gateway Timeout
+PER 126/283: 3526 凡甲
+PER 127/283: 3529 力旺
+PER 131/283: 3587 閎康
+❌ PER 120D API error 3587: status_code=504, msg=Gateway Timeout
+PER 137/283: 3680 家登
+PER 138/283: 3693 營邦
+PER 141/283: 3707 漢磊
+PER 144/283: 3718 中光電投控
+PER 145/283: 4105 東洋
+PER 146/283: 4114 健喬
+PER 147/283: 4123 晟德
+PER 148/283: 4147 中裕
+PER 149/283: 4506 崇友
+PER 150/283: 4728 雙美
+PER 151/283: 4743 合一
+PER 152/283: 4749 新應材
+PER 155/283: 4772 台特化
+PER 160/283: 4966 譜瑞-KY
+PER 161/283: 4971 IET-KY
+PER 163/283: 4979 華星光
+PER 164/283: 4991 環宇-KY
+PER 165/283: 5009 榮剛
+PER 169/283: 5274 信驊
+PER 170/283: 5289 宜鼎
+PER 171/283: 5314 世紀*
+PER 172/283: 5340 建榮
+PER 173/283: 5347 世界
+PER 174/283: 5351 鈺創
+PER 175/283: 5425 台半
+PER 176/283: 5443 均豪
+PER 177/283: 5475 德宏
+PER 178/283: 5478 智冠
+PER 179/283: 5483 中美晶
+PER 180/283: 5530 龍巖
+PER 181/283: 5536 聖暉*
+PER 185/283: 5903 全家
+PER 186/283: 5904 寶雅*
+PER 188/283: 6023 元大期
+PER 189/283: 6121 新普
+PER 190/283: 6138 茂達
+PER 192/283: 6146 耕興
+PER 193/283: 6147 頎邦
+PER 195/283: 6173 信昌電
+PER 196/283: 6182 合晶
+PER 197/283: 6187 萬潤
+❌ PER 120D API error 6187: status_code=504, msg=Gateway Timeout
+PER 198/283: 6188 廣明
+PER 199/283: 6190 萬泰科
+PER 201/283: 6207 雷科
+PER 203/283: 6217 中探針
+PER 204/283: 6223 旺矽
+PER 207/283: 6274 台燿
+PER 211/283: 6290 良維
+❌ PER 120D API error 6290: status_code=504, msg=Gateway Timeout
+PER 217/283: 6488 環球晶
+PER 219/283: 6510 精測
+PER 223/283: 6547 高端疫苗
+PER 224/283: 6548 長科*
+PER 225/283: 6561 是方
+PER 226/283: 6584 南俊國際
+PER 227/283: 6613 朋億*
+PER 228/283: 6620 漢達
+PER 229/283: 6640 均華
+PER 230/283: 6643 M31
+PER 231/283: 6664 群翊
+PER 232/283: 6667 信紘科
+PER 235/283: 6683 雍智科技
+❌ PER 120D API error 6683: status_code=502, msg=Bad Gateway
+PER 237/283: 6693 廣閎科
+PER 238/283: 6712 長聖
+PER 240/283: 6739 竹陞科技
+PER 243/283: 6803 崑鼎
+PER 245/283: 6870 騰雲
+PER 246/283: 6903 巨漢
+PER 248/283: 7717 萊德光電-KY
+PER 249/283: 7728 光焱科技
+PER 250/283: 7734 印能科技
+PER 251/283: 7751 竑騰
+PER 253/283: 7792 安葆
+PER 254/283: 7805 威聯通
+PER 255/283: 7828 創新服務
+PER 256/283: 7856 漢測
+PER 258/283: 8027 鈦昇
+PER 262/283: 8064 東捷
+PER 263/283: 8069 元太
+PER 264/283: 8086 宏捷科
+PER 265/283: 8099 大世科
+PER 266/283: 8155 博智
+PER 267/283: 8240 華宏
+❌ PER 120D API error 8240: status_code=504, msg=Gateway Timeout
+PER 268/283: 8299 群聯
+PER 269/283: 8358 金居
+PER 270/283: 8415 大國鋼
+PER 271/283: 8932 智通*
+PER 273/283: 009816 凱基台灣TOP50
+PER 274/283: 009820 元大納斯達克精選
+PER 275/283: 009823 群益S&P500
+PER 276/283: 009824 群益美國科技巨頭
+PER 277/283: 00631L 元大台灣50正2
+PER 278/283: 00679B 元大美債20年
+PER 279/283: 00685L 群益臺灣加權正2
+PER 280/283: 00687B 國泰20年美債
+PER 281/283: 00937B 群益ESG投等債20+
+PER 282/283: 00953B 群益優選非投等債
+PER 283/283: 00981A 主動統一台股增長
+AllStatic valuation rebuild: {'ok': 258, 'no_data': 17, 'stale': 8}, total=283, skipped=156, latest_per_date=2026-12-30
 stock_id=0056
 name=元大高股息
 chip_latest_date=2026-12-30
